@@ -66,3 +66,7 @@ Every skill has an "Unattended" section. A run that starts with "Run mode: unatt
 ## Data
 
 The plugin is Markdown and JSON. It runs no code and stores nothing.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
