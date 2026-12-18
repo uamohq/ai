@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "about": "The map from each skill to its step in the flow and its Uamo Factory stage. The Factory, a queue runner or any other harness reads this file to decide which skill to load for an item. scripts/lint.mjs checks it against the skills.",
+  "caps": {
+    "fixRounds": 3,
+    "requirementsReviewRounds": 2,
+    "verifyCycles": 5,
+    "runPolls": 10,
+    "queueItemsPerRun": 10
+  },
+  "checkerIsolation": "session",
+  "checkerIsolationChoices": {
+    "session": "A check, review or QA run is a fresh session that did not build the change and has not read the builder's notes.",
+    "connection": "As session, and the checker also uses a different access token or connection from the builder."
+  },
+  "factoryStages": ["requirements", "build", "check", "context_draft", "drift_review"],
+  "roles": ["planner", "author", "builder", "checker", "controller", "observer"],
+  "flow": [
+    { "step": 1, "name": "Shape the idea", "skills": ["uamo-scope"], "factoryStage": null, "gateAfter": null },
+    { "step": 2, "name": "Write and review the requirements", "skills": ["uamo-requirements", "uamo-spec-review"], "factoryStage": "requirements", "gateAfter": "A person approves the requirements" },
+    { "step": 3, "name": "Build", "skills": ["uamo-build", "uamo-verify"], "factoryStage": "build", "gateAfter": null },
+    { "step": 4, "name": "Open the pull request", "skills": ["uamo-pull-request"], "factoryStage": "build", "gateAfter": null },
+    { "step": 5, "name": "Review the change", "skills": ["uamo-check", "uamo-code-review"], "factoryStage": "check", "gateAfter": null },
+    { "step": 6, "name": "Test the product", "skills": ["uamo-qa"], "factoryStage": null, "gateAfter": null },
+    { "step": 7, "name": "Fix loop", "skills": ["uamo-build"], "factoryStage": "build", "gateAfter": "A person merges the pull request" },
+    { "step": 8, "name": "After the merge", "skills": ["uamo-deploy-check"], "factoryStage": null, "gateAfter": null },
+    { "step": 9, "name": "Learn", "skills": ["uamo-learn", "uamo-retro", "uamo-draft-context", "uamo-review-drift"], "factoryStage": null, "gateAfter": "A person accepts proposed rules and context" }
+  ],
+  "aroundTheFlow": ["uamo-run-queue", "uamo-waiting-work", "uamo-plan-sprint", "uamo-split", "uamo-guardrails"],
+  "skills": {
+    "uamo-scope": {
+      "role": "planner", "factoryStage": null, "origin": "new",
+      "startsOn": [], "startsOnProposed": ["work_order.created"],
+      "unattendedWrites": ["update_intent", "ask_question"]
+    },
+    "uamo-requirements": {
+      "role": "author", "factoryStage": "requirements", "origin": "factory",
+      "upstreamSha256": "27d03e12630f52033b3200d16ecab6009aa86ff936586891310da4eaf230a49c",
+      "startsOn": [], "startsOnProposed": ["work_order.scoped", "question.answered"],
+      "unattendedWrites": ["save_spec", "request_spec", "request_approval", "ask_question"]
+    },
+    "uamo-spec-review": {
+      "role": "checker", "factoryStage": "requirements", "origin": "new",
+      "startsOn": [], "startsOnProposed": ["requirements.saved"],
+      "unattendedWrites": ["comment_on_requirements", "request_approval"]
+    },
+    "uamo-build": {
+      "role": "builder", "factoryStage": "build", "origin": "factory",
+      "upstreamSha256": "2cd72029800c5818b0115433bafea19cb7cb1ebff0bb8af619225f94ede85eab",
+      "startsOn": ["requirements.approved", "check.finished"], "startsOnProposed": ["question.answered"],
+      "unattendedWrites": ["report_build", "report_usage", "ask_question", "add_comment"]
+    },
+    "uamo-verify": {
+      "role": "builder", "factoryStage": "build", "origin": "new",
+      "startsOn": [], "startsOnProposed": [],
+      "unattendedWrites": ["ask_question"]
+    },
+    "uamo-pull-request": {
+      "role": "builder", "factoryStage": "build", "origin": "new",
+      "startsOn": ["check.finished"], "startsOnProposed": [],
+      "unattendedWrites": ["report_build", "report_usage", "add_comment"]
+    },
+    "uamo-check": {
+      "role": "checker", "factoryStage": "check", "origin": "factory",
+      "upstreamSha256": "9e3123347d14e4af69dad5e79d194ebfdb51c9a881584e36ad63669ab7fe22af",
+      "startsOn": ["check.waiting"], "startsOnProposed": [],
+      "unattendedWrites": ["submit_check"]
+    },
+    "uamo-code-review": {
+      "role": "checker", "factoryStage": "check", "origin": "new",
+      "startsOn": ["run.finished", "pull_request.opened"], "startsOnProposed": [],
+      "unattendedWrites": ["add_comment"]
+    },
+    "uamo-qa": {
+      "role": "checker", "factoryStage": null, "origin": "new",
+      "startsOn": ["run.finished", "pull_request.opened"], "startsOnProposed": [],
+      "unattendedWrites": ["attach_file", "add_comment"]
+    },
+    "uamo-deploy-check": {
+      "role": "observer", "factoryStage": null, "origin": "new",
+      "startsOn": ["pull_request.merged"], "startsOnProposed": [],
+      "unattendedWrites": ["add_comment", "ask_question"]
+    },
+    "uamo-learn": {
+      "role": "author", "factoryStage": null, "origin": "new",
+      "startsOn": ["check.finished"], "startsOnProposed": [],
+      "unattendedWrites": ["comment_on_context", "add_comment"]
+    },
+    "uamo-retro": {
+      "role": "observer", "factoryStage": null, "origin": "new",
+      "startsOn": [], "startsOnProposed": ["schedule.weekly"],
+      "unattendedWrites": []
+    },
+    "uamo-plan-sprint": {
+      "role": "planner", "factoryStage": null, "origin": "new",
+      "startsOn": [], "startsOnProposed": ["schedule.weekly", "phase.ended"],
+      "unattendedWrites": []
+    },
+    "uamo-run-queue": {
+      "role": "controller", "factoryStage": null, "origin": "new",
+      "startsOn": ["run.finished", "run.failed", "check.waiting", "check.finished", "context_draft.waiting", "drift_review.waiting", "requirements.approved", "pull_request.opened", "pull_request.merged"],
+      "startsOnProposed": ["schedule.interval", "question.answered"],
+      "unattendedWrites": ["retry_run", "start_build"]
+    },
+    "uamo-split": {
+      "role": "planner", "factoryStage": null, "origin": "factory",
+      "upstreamSha256": "36aff853434e31a3a0addf732f547d6773cbfba8ba08828f9422ad2d33691b7e",
+      "startsOn": [], "startsOnProposed": [],
+      "unattendedWrites": ["fanout_work", "update_project"]
+    },
+    "uamo-draft-context": {
+      "role": "author", "factoryStage": "context_draft", "origin": "factory",
+      "upstreamSha256": "a1ceeb31dc8739c7f3da43ea13e32ce2c4a3b3bf1b6ebec8842e2c2a3e9b7a83",
+      "startsOn": ["context_draft.waiting"], "startsOnProposed": [],
+      "unattendedWrites": ["submit_draft", "draft_context"]
+    },
+    "uamo-review-drift": {
+      "role": "checker", "factoryStage": "drift_review", "origin": "factory",
+      "upstreamSha256": "9c87a5446109f2ed4a8dc80ffff18098b7d637980ac7d6d82fcecb6a939c6d26",
+      "startsOn": ["drift_review.waiting"], "startsOnProposed": [],
+      "unattendedWrites": ["submit_drift"]
+    },
+    "uamo-waiting-work": {
+      "role": "observer", "factoryStage": null, "origin": "factory",
+      "upstreamSha256": "bf01f94020bd041d4fd303f243ca841d8dd1a4a58c2a08ca0105d8eeedb49f99",
+      "startsOn": [], "startsOnProposed": ["schedule.interval"],
+      "unattendedWrites": []
+    },
+    "uamo-guardrails": {
+      "role": "observer", "factoryStage": null, "origin": "new",
+      "startsOn": [], "startsOnProposed": [],
+      "unattendedWrites": ["ask_question"]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "about": "Tool names of the Uamo Factory MCP server, as one owner connection listed them on 2026-12-18. The server is the source of truth. Staff only tools are left out. scripts/lint.mjs uses this list to catch a tool name in a skill that does not exist.",
+  "tools": {
+    "Connection and usage": ["whoami", "list_workspaces", "list_members", "list_agents", "report_usage", "get_usage", "export_agent_setup"],
+    "Work Orders": ["list_projects", "get_project", "create_project", "update_project", "update_projects", "delete_project", "update_intent", "get_trace", "list_audit", "verify_audit_trail"],
+    "Comments and questions": ["add_comment", "ask_question", "list_open_questions", "resolve_comment", "list_notifications", "mark_notifications_read"],
+    "Files and photos": ["attach_file", "get_file", "rename_file", "remove_file", "add_photo", "get_photo"],
+    "Planning": ["list_statuses", "create_status", "list_labels", "create_label", "list_phases", "create_phase", "plan_phases", "fanout_work", "gather_work"],
+    "Requirements": ["get_spec", "save_spec", "request_spec", "request_approval", "approve_spec", "comment_on_requirements", "list_requirement_comments"],
+    "Runs, builds and pull requests": ["start_build", "report_build", "get_run", "cancel_run", "retry_run", "list_failed_runs", "list_repositories", "link_pull_request", "unlink_pull_request"],
+    "Checks and quality": ["check_pull_request", "list_checks", "list_checks_waiting", "get_check_material", "submit_check", "list_waiting_work", "get_quality"],
+    "Context": ["list_context", "get_context", "save_context", "delete_context", "comment_on_context", "list_context_comments", "list_context_versions", "list_context_proposals", "draft_context", "list_context_drafts", "list_drafts_waiting", "get_draft_material", "submit_draft", "list_drift_waiting", "get_drift_material", "submit_drift"],
+    "Settings": ["get_stage_profiles", "set_rules", "set_protected_paths", "set_retry_policy", "set_usage_reporting", "set_token_usage_exempt", "list_setting_versions", "get_setting_version", "compare_setting_versions", "restore_setting_version"],
+    "Webhooks": ["list_webhooks", "create_webhook", "update_webhook", "delete_webhook", "test_webhook", "list_webhook_deliveries"]
+  }
+}

@@ -1,0 +1,19 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copies match their sources
+        run: node scripts/sync.mjs --check
+      - name: Skills, commands and the stage map are well formed
+        run: node scripts/lint.mjs

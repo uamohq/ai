@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "uamo-plugins",
+  "description": "Plugins from Uamo. Run the Uamo Factory flow with Claude: scope, requirements, build, review, QA and the queue.",
+  "owner": {
+    "name": "Uamo"
+  },
+  "plugins": [
+    {
+      "name": "uamo",
+      "displayName": "Uamo Factory",
+      "source": "./providers/claude/plugin",
+      "description": "Work the Uamo Factory flow from a conversation or with nobody there. Shape ideas into Work Orders, write and review requirements, build with evidence, review and test changes, and keep the queue moving. People approve requirements and merge.",
+      "category": "development",
+      "tags": ["uamo", "software-factory", "requirements", "code-review", "qa", "pull-requests", "agents"]
+    }
+  ]
+}
