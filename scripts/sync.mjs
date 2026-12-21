@@ -2,7 +2,7 @@
 // Keeps the generated copies in this repo in step with their sources.
 //
 //   shared/*.md              -> skills/<skill>/references/   (only the files that skill uses)
-//   skills/<skill>/          -> providers/claude/plugin/skills/<skill>/
+//   skills/<skill>/          -> providers/claude/plugins/uamo-factory/skills/<skill>/
 //
 // Edit skills in skills/ and shared rules in shared/. Never edit the copies.
 //
@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SHARED_DIR = path.join(ROOT, "shared");
 const SKILLS_DIR = path.join(ROOT, "skills");
-const PLUGIN_SKILLS_DIRS = [path.join(ROOT, "providers/claude/plugin/skills")];
+const PLUGIN_SKILLS_DIRS = [path.join(ROOT, "providers/claude/plugins/uamo-factory/skills")];
 
 const CHECK = process.argv.includes("--check");
 const marker = (name) =>

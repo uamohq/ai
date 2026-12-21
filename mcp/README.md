@@ -7,7 +7,7 @@ Uamo Factory hosts a remote [Model Context Protocol](https://modelcontextprotoco
 
 This folder documents the server. Its code is not in this repository.
 
-The Claude plugin carries the same address in `providers/claude/plugin/.mcp.json`. With the plugin installed, you only sign in.
+The Claude plugin carries the same address in `providers/claude/plugins/uamo-factory/.mcp.json`. With the plugin installed, you only sign in.
 
 ## Connect
 

@@ -3,5 +3,5 @@ Thumbs.db
 desktop.ini
 __MACOSX/
 node_modules/
-providers/claude/plugin/evals/results/
+providers/claude/plugins/uamo-factory/evals/results/
 *.zip

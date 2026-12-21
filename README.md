@@ -78,18 +78,19 @@ shared/                     rules used by many skills, copied into each skill th
 stages.json                 the map from skill to flow step, Factory stage, role and allowed writes
 mcp/                        how to connect the Uamo Factory MCP server, and its tools
 providers/
-  claude/plugin/            the Claude plugin
-    .claude-plugin/         plugin manifest
-    skills/                 copy of skills/, kept in step by scripts/sync.mjs
-    commands/               10 commands
-    evals/                  test cases with mock Factory data
-.claude-plugin/             marketplace listing that points at the Claude plugin
+  claude/plugins/           one folder per Claude plugin
+    uamo-factory/           the Uamo Factory plugin
+      .claude-plugin/       plugin manifest and icon
+      skills/               copy of skills/, kept in step by scripts/sync.mjs
+      commands/             10 commands
+      evals/                test cases with mock Factory data
+.claude-plugin/             marketplace listing that points at each plugin folder
 scripts/                    sync and lint
 ```
 
 ## Develop and test
 
-Edit skills in `skills/` and shared rules in `shared/`. Do not edit the copies under `skills/*/references/` that start with a "Synced from shared" line, or anything under `providers/claude/plugin/skills/`.
+Edit skills in `skills/` and shared rules in `shared/`. Do not edit the copies under `skills/*/references/` that start with a "Synced from shared" line, or anything under `providers/claude/plugins/uamo-factory/skills/`.
 
 ```bash
 # refresh the copies after an edit
@@ -101,17 +102,17 @@ node scripts/lint.mjs
 
 # check the Claude manifests and components
 claude plugin validate .
-claude plugin validate ./providers/claude/plugin
+claude plugin validate ./providers/claude/plugins/uamo-factory
 
 # try the Claude plugin from your working copy
-claude --plugin-dir ./providers/claude/plugin
+claude --plugin-dir ./providers/claude/plugins/uamo-factory
 ```
 
 When a skill changes what it may write alone, change its "Writes allowed" line and its entry in `stages.json` together. The lint fails when they differ.
 
 ## Improving a skill
 
-A skill earns its place by doing better than a plain prompt. When you change one, add or update an eval case under `providers/claude/plugin/evals/`, and say in the pull request what failure the change fixes. A skill that does not beat a plain prompt should be cut, not kept.
+A skill earns its place by doing better than a plain prompt. When you change one, add or update an eval case under `providers/claude/plugins/uamo-factory/evals/`, and say in the pull request what failure the change fixes. A skill that does not beat a plain prompt should be cut, not kept.
 
 ## Credits
 

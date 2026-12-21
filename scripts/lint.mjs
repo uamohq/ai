@@ -22,9 +22,9 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE_SKILLS = "skills";
-const SKILL_DIRS = [SOURCE_SKILLS, "providers/claude/plugin/skills"];
-const COMMAND_DIRS = ["providers/claude/plugin/commands"];
-const PROSE_DIRS = ["shared", "mcp", "providers/claude/plugin/commands"];
+const SKILL_DIRS = [SOURCE_SKILLS, "providers/claude/plugins/uamo-factory/skills"];
+const COMMAND_DIRS = ["providers/claude/plugins/uamo-factory/commands"];
+const PROSE_DIRS = ["shared", "mcp", "providers/claude/plugins/uamo-factory/commands"];
 const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const SECTIONS = ["## Stage", "## Done when", "## Unattended", "## Report", "## Always"];
 const STAGE_LINES = ["- Flow step:", "- Factory stage:", "- Role:", "- Starts on:"];
