@@ -14,3 +14,4 @@ First version.
 - Two skills renamed before the first release: `uamo-spec-review` is now `uamo-requirements-review`, and `uamo-verify` is now `uamo-verify-build`.
 - The plugin is named `uamo-factory`. Its commands read `/uamo-factory:build` and so on. The skill names keep the `uamo-` prefix.
 - The plugin's readme says where each skill works, what Claude runs on your machine and what is sent to Uamo Factory. `uamo-build` no longer tells Claude to run the Factory's usage hook or machine setup: it tells the person instead.
+- The marketplace is named `uamo`. The install line is `/plugin install uamo-factory@uamo`. A marketplace added under the old name `uamo-plugins` has to be removed and added again.

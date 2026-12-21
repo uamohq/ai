@@ -1,6 +1,6 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "uamo-plugins",
+  "name": "uamo",
   "description": "Plugins from Uamo. Run the Uamo Factory flow with Claude: scope, requirements, build, review, QA and the queue.",
   "owner": {
     "name": "Uamo"

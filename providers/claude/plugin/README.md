@@ -10,7 +10,7 @@ People stay in charge of three things. A person approves requirements, a person 
 
    ```
    /plugin marketplace add uamohq/ai
-   /plugin install uamo-factory@uamo-plugins
+   /plugin install uamo-factory@uamo
    ```
 
 2. Connect the Uamo Factory server and sign in with your Factory account. The plugin brings the server with it, at `https://mcp.uamo.ai/mcp`. In Claude Code, run `/mcp` and choose it. On claude.ai and in Cowork, connect it on the plugin's Connectors tab. See the [server notes](https://github.com/uamohq/ai/blob/main/mcp/README.md) in the repository.
