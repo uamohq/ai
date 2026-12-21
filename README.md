@@ -9,8 +9,6 @@ The same skills run two ways:
 
 Either way the Factory stays the record. Every skill reads and writes Work Orders, requirements, builds and checks through the Factory's own tools.
 
-> Early draft. The skill names may change. See "Still open" at the end.
-
 ## The flow
 
 | Step | What happens | Skills | Factory stage |
@@ -121,8 +119,7 @@ The flow borrows ideas from [gstack](https://github.com/garrytan/gstack) by Garr
 
 ## Still open
 
-- The skill names, which may change.
-- The eval suite. It has not been run.
+- The eval suite. It has not been run with the eval runner yet.
 
 ## License
 

@@ -13,7 +13,7 @@ People stay in charge of three things. A person approves requirements, a person 
    /plugin install uamo-factory@uamo-plugins
    ```
 
-2. Connect the Uamo Factory server and sign in with your Factory account. The plugin brings the server with it, at `https://mcp.uamo.ai/mcp`. In Claude Code, run `/mcp` and choose it. On claude.ai and in Cowork, connect it on the plugin's Connectors tab. See [mcp/](../../../mcp/README.md).
+2. Connect the Uamo Factory server and sign in with your Factory account. The plugin brings the server with it, at `https://mcp.uamo.ai/mcp`. In Claude Code, run `/mcp` and choose it. On claude.ai and in Cowork, connect it on the plugin's Connectors tab. See the [server notes](https://github.com/uamohq/ai/blob/main/mcp/README.md) in the repository.
 3. Describe what you need in plain words.
 
 ## What you can say
@@ -63,9 +63,24 @@ People stay in charge of three things. A person approves requirements, a person 
 
 Every skill has an "Unattended" section. A run that starts with "Run mode: unattended" asks no questions in chat, takes one item, writes only what its skill lists, and ends with a run report. `uamo-run-queue` starts such runs.
 
-## Data
+## Where each skill works
 
-The plugin is Markdown and JSON. It runs no code and stores nothing.
+| Where | Skills |
+|---|---|
+| Any Claude app with the Uamo Factory server connected, chat included | `uamo-scope`, `uamo-requirements`, `uamo-requirements-review`, `uamo-check`, `uamo-split`, `uamo-plan-sprint`, `uamo-waiting-work`, `uamo-retro`, `uamo-draft-context`, `uamo-review-drift` |
+| Claude Code or Cowork, in a working copy of the repository | `uamo-build`, `uamo-verify-build`, `uamo-pull-request`, `uamo-code-review`, `uamo-qa`, `uamo-deploy-check`, `uamo-learn`, `uamo-run-queue`, `uamo-guardrails` |
+
+The second group needs a shell, the repository or the running product, which chat does not have.
+
+## What the plugin runs and what it sends
+
+The plugin itself is Markdown and JSON. It ships no programs, scripts or hooks, and it keeps no data of its own. What happens on your machine is what Claude does while it follows a skill:
+
+- **Uamo Factory.** Every skill reads and writes your Factory workspace through the Uamo Factory server at `https://mcp.uamo.ai/mcp`, signed in as you. That sends Work Order text, requirements, comments, questions, check verdicts, build reports and context documents to Uamo Factory, which stores them. A build report and a check carry the pull request's details and the reason for each verdict.
+- **Your repository.** `uamo-build`, `uamo-verify-build` and `uamo-pull-request` have Claude work in your working copy: change code on a new branch, run the repository's own checks (typecheck, lint, build and tests), push the branch and open a pull request on your Git host, with the access you already have there. `uamo-code-review` reads the change. No skill merges.
+- **Your running product.** `uamo-qa` and `uamo-deploy-check` load the pages or endpoints a change touches and keep a screenshot or output as evidence, which is noted on the Work Order.
+
+Apart from Uamo Factory and your own Git host, the skills send data to no other service.
 
 ## License
 

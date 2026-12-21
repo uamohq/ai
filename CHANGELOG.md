@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.1.0 (draft)
+## 0.1.0
 
-First draft.
+First version.
 
 - 19 skills in the open Agent Skills format. Seven come from the Factory's own skills (requirements, build, check, split, draft-context, review-drift, waiting-work). Twelve are new: scope, requirements-review, verify-build, pull-request, code-review, qa, deploy-check, learn, retro, plan-sprint, run-queue, guardrails.
 - Every skill states its stage, a "Done when" list, and how it behaves unattended.
@@ -13,3 +13,4 @@ First draft.
 - MIT license.
 - Two skills renamed before the first release: `uamo-spec-review` is now `uamo-requirements-review`, and `uamo-verify` is now `uamo-verify-build`.
 - The plugin is named `uamo-factory`. Its commands read `/uamo-factory:build` and so on. The skill names keep the `uamo-` prefix.
+- The plugin's readme says where each skill works, what Claude runs on your machine and what is sent to Uamo Factory. `uamo-build` no longer tells Claude to run the Factory's usage hook or machine setup: it tells the person instead.

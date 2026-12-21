@@ -27,7 +27,7 @@ Read first: `references/ground-rules.md`, `references/guardrails.md`, `reference
 - Do at most 3 fix rounds.
 - Stop at once when a verdict is "unclear", and ask a question.
 - When you need a person's answer, ask with `ask_question`, not with an ordinary comment. Then stop. Do not guess the answer.
-- When a reply carries the usage reporting notice (the Factory saying that your sessions do not report their usage), or a tool is refused with usage_reporting_required, run the usage hook's check in a shell: "sh ~/.uamo-factory/usage-hook.sh --check". It prints three answers and exits non-zero when one is no. Fix what says no with the machine setup (`export_agent_setup` with "format" set to "claude-code-machine"), and tell the person what you found. Never edit, replace, read or print the access token or its file. Only the person creates a token and saves it themselves.
+- When a reply carries the usage reporting notice (the Factory saying that your sessions do not report their usage), or a tool is refused with usage_reporting_required, tell the person what the Factory said. If the tool was refused, stop. Setting up usage reporting on a machine is the person's step, in the Factory's settings: do not run a setup for them. Never edit, replace, read or print the access token or its file. Only the person creates a token and saves it themselves.
 
 ## Build
 
