@@ -16,9 +16,9 @@ Either way the Factory stays the record. Every skill reads and writes Work Order
 | Step | What happens | Skills | Factory stage |
 |---|---|---|---|
 | 1 | Shape the idea | `uamo-scope` | none yet |
-| 2 | Write and review the requirements | `uamo-requirements`, `uamo-spec-review` | requirements |
+| 2 | Write and review the requirements | `uamo-requirements`, `uamo-requirements-review` | requirements |
 | | **A person approves the requirements** | | |
-| 3 | Build, and prove the checks ran | `uamo-build`, `uamo-verify` | build |
+| 3 | Build, and prove the checks ran | `uamo-build`, `uamo-verify-build` | build |
 | 4 | Open the pull request with its evidence | `uamo-pull-request` | build |
 | 5 | Review the change | `uamo-check`, `uamo-code-review` | check |
 | 6 | Test the product | `uamo-qa` | none yet |

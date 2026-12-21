@@ -6,9 +6,9 @@ Nineteen skills in the open [Agent Skills](https://agentskills.io) format. Each 
 |---|---|---|
 | `uamo-scope` | Shape a rough idea into a Work Order with a clear intent | planner |
 | `uamo-requirements` | Write requirements with testable criteria and ask for approval | author |
-| `uamo-spec-review` | Review draft requirements before a person approves them | checker |
+| `uamo-requirements-review` | Review draft requirements before a person approves them | checker |
 | `uamo-build` | Build an approved Work Order, report it, and fix failed requirements | builder |
-| `uamo-verify` | Run the repository's checks and write the evidence record | builder |
+| `uamo-verify-build` | Run the repository's checks and write the evidence record | builder |
 | `uamo-pull-request` | Open the pull request with trace and evidence, and report the build | builder |
 | `uamo-check` | Judge a pull request against the approved requirements | checker |
 | `uamo-code-review` | Review a change for defects that would break production | checker |

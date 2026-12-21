@@ -48,7 +48,7 @@ Read first: `references/ground-rules.md`, `references/unattended-runs.md`, `refe
    | 6 | Checks all in on a draft pull request | uamo-pull-request, "Ready for review" |
    | 7 | Drift review, other context drafts | uamo-review-drift, uamo-draft-context |
    | 8 | Ready Work Order | uamo-build |
-   | 9 | Draft requirements not yet reviewed | uamo-spec-review |
+   | 9 | Draft requirements not yet reviewed | uamo-requirements-review |
    | 10 | Intent with no requirements | uamo-requirements |
    | 11 | Merged with no deploy check | uamo-deploy-check |
    | 12 | Failed first check with no lesson | uamo-learn |

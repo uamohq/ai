@@ -17,8 +17,8 @@
   "roles": ["planner", "author", "builder", "checker", "controller", "observer"],
   "flow": [
     { "step": 1, "name": "Shape the idea", "skills": ["uamo-scope"], "factoryStage": null, "gateAfter": null },
-    { "step": 2, "name": "Write and review the requirements", "skills": ["uamo-requirements", "uamo-spec-review"], "factoryStage": "requirements", "gateAfter": "A person approves the requirements" },
-    { "step": 3, "name": "Build", "skills": ["uamo-build", "uamo-verify"], "factoryStage": "build", "gateAfter": null },
+    { "step": 2, "name": "Write and review the requirements", "skills": ["uamo-requirements", "uamo-requirements-review"], "factoryStage": "requirements", "gateAfter": "A person approves the requirements" },
+    { "step": 3, "name": "Build", "skills": ["uamo-build", "uamo-verify-build"], "factoryStage": "build", "gateAfter": null },
     { "step": 4, "name": "Open the pull request", "skills": ["uamo-pull-request"], "factoryStage": "build", "gateAfter": null },
     { "step": 5, "name": "Review the change", "skills": ["uamo-check", "uamo-code-review"], "factoryStage": "check", "gateAfter": null },
     { "step": 6, "name": "Test the product", "skills": ["uamo-qa"], "factoryStage": null, "gateAfter": null },
@@ -39,7 +39,7 @@
       "startsOn": [], "startsOnProposed": ["work_order.scoped", "question.answered"],
       "unattendedWrites": ["save_spec", "request_spec", "request_approval", "ask_question"]
     },
-    "uamo-spec-review": {
+    "uamo-requirements-review": {
       "role": "checker", "factoryStage": "requirements", "origin": "new",
       "startsOn": [], "startsOnProposed": ["requirements.saved"],
       "unattendedWrites": ["comment_on_requirements", "request_approval"]
@@ -50,7 +50,7 @@
       "startsOn": ["requirements.approved", "check.finished"], "startsOnProposed": ["question.answered"],
       "unattendedWrites": ["report_build", "report_usage", "ask_question", "add_comment"]
     },
-    "uamo-verify": {
+    "uamo-verify-build": {
       "role": "builder", "factoryStage": "build", "origin": "new",
       "startsOn": [], "startsOnProposed": [],
       "unattendedWrites": ["ask_question"]

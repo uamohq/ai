@@ -8,7 +8,7 @@ A build is not "tested" because someone says so. The evidence record states whic
 ## Evidence
 
 Commit: <full sha of the head commit the checks ran on>
-Ran: <date and time, UTC> by <uamo-verify, unattended | a person's session>
+Ran: <date and time, UTC> by <uamo-verify-build, unattended | a person's session>
 
 | Check | Command | Result | Detail |
 |---|---|---|---|

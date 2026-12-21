@@ -22,8 +22,8 @@ People stay in charge of three things. A person approves requirements, a person 
 |---|---|---|
 | "I have an idea for..." | The idea is questioned and written up as a Work Order | `uamo-scope` |
 | "Write requirements for WO-12" | Numbered requirements with testable criteria, then a request for approval | `uamo-requirements` |
-| "Review the requirements for WO-12" | Findings left as suggestions on the text | `uamo-spec-review` |
-| "Build WO-12" | A branch, the checks run, a pull request with evidence, the build reported | `uamo-build`, `uamo-verify`, `uamo-pull-request` |
+| "Review the requirements for WO-12" | Findings left as suggestions on the text | `uamo-requirements-review` |
+| "Build WO-12" | A branch, the checks run, a pull request with evidence, the build reported | `uamo-build`, `uamo-verify-build`, `uamo-pull-request` |
 | "Do the waiting checks" | A verdict for each requirement, never for your own build | `uamo-check` |
 | "Review the change on WO-12" | Verified defects with file, line and trigger | `uamo-code-review` |
 | "Test WO-12" | Each acceptance criterion walked in the running product | `uamo-qa` |

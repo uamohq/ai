@@ -37,7 +37,7 @@ Read first: `references/ground-rules.md`, `references/guardrails.md`, `reference
 4. Make a new branch in the Work Order's repository.
 5. Meet every requirement and every acceptance criterion. If one is wrong or cannot be met, say so with the smallest example. Do not work around it.
    - If a requirement is unclear and you cannot go on without an answer, call `ask_question` on the Work Order. Name the requirement and the choices. Then stop until it is answered.
-6. Run the repository's checks and tests. When the skill uamo-verify is installed, use it: it runs them until green and writes the evidence record. Commit and push.
+6. Run the repository's checks and tests. When the skill uamo-verify-build is installed, use it: it runs them until green and writes the evidence record. Commit and push.
 7. Open a pull request with the Work Order in its title, written as "WO-<number>" (for example "WO-12: ..."). That mention is what links it. When the skill uamo-pull-request is installed, use it for this step and the next: it adds the requirement trace and the evidence record.
 8. Call `report_build` with the branch and the pull request. "summary" and "trace" are optional. If you give a trace, give the files for every requirement of the approved version.
    - If you have reported your session with `report_usage`, pass the same session as "session_id". If the reply says the session was not found, say so in your report. The build is recorded all the same.

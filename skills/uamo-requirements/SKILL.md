@@ -32,7 +32,7 @@ Read first: `references/ground-rules.md`, `references/factory-tools.md`.
 5. When "modelKey" is "configured", you may call `request_spec` instead. Then call `get_run` with "wait_seconds" (at most 50) until the run ends. Call it at most 10 times, then say that the run is still going.
 6. Write markdown with one heading for each requirement, such as "### REQ-001: Title". Give each requirement acceptance criteria that a test or a reader can check. Add a short "Out of scope" list and one "Done when" line for the whole Work Order.
 7. Read the saved version with `get_spec`. Check that every part of the intent has a requirement.
-8. Have the draft reviewed with the skill uamo-spec-review when it is installed. Revise at most twice.
+8. Have the draft reviewed with the skill uamo-requirements-review when it is installed. Revise at most twice.
 9. Call `request_approval` with a one-sentence note. Then stop and wait for a person.
 
 ## Done when

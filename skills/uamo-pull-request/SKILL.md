@@ -26,7 +26,7 @@ Read first: `references/ground-rules.md`, `references/evidence.md`, `references/
 
 ## Steps
 
-1. Check the ground: `get_spec` with "approved" true returns a version, the branch is not the default branch, and an evidence record exists for the head commit. No record: run the skill uamo-verify first, or write "Evidence: not run" and why.
+1. Check the ground: `get_spec` with "approved" true returns a version, the branch is not the default branch, and an evidence record exists for the head commit. No record: run the skill uamo-verify-build first, or write "Evidence: not run" and why.
 2. Bring the branch up to date with the base branch when it is behind. Resolve conflicts only in files this change touches, then run the checks again. A conflict elsewhere is a reason to stop and ask.
 3. Check the scope. Every changed file serves a requirement, or is a test or a document for one. Take out anything else, or name it under "Also changed" with the reason. No protected path is changed.
 4. Write the description. Use the repository's pull request template when it has one. Otherwise:

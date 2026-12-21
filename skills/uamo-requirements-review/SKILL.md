@@ -1,5 +1,5 @@
 ---
-name: uamo-spec-review
+name: uamo-requirements-review
 description: Reviews the draft requirements of one Uamo Factory Work Order before a person is asked to approve them, and flags requirements that are vague, untestable, missing or beyond the intent. Use after requirements are saved and before approval. It never approves and never changes a requirement silently.
 ---
 

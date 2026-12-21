@@ -1,5 +1,5 @@
 ---
-name: uamo-verify
+name: uamo-verify-build
 description: Runs the repository's own checks on a build (typecheck, lint, build and tests), fixes what the change broke, and writes an evidence record tied to the commit. Use after code changes and before a pull request is opened or a build is reported to Uamo Factory. It never weakens a check to make it pass.
 ---
 
