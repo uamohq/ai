@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "uamo-factory": {
+      "type": "http",
+      "url": "https://mcp.uamo.ai/mcp"
+    }
+  }
+}

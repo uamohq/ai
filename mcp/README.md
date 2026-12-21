@@ -2,10 +2,12 @@
 
 Uamo Factory hosts a remote [Model Context Protocol](https://modelcontextprotocol.io) server. It lets an AI assistant read and change Work Orders, requirements, builds, checks and context in the workspaces you belong to.
 
-- Address: to be added.
+- Address: `https://mcp.uamo.ai/mcp`
 - Sign in: with your Uamo Factory account, when the assistant asks. A connection can be bound to one workspace or span several.
 
 This folder documents the server. Its code is not in this repository.
+
+The Claude plugin carries the same address in `providers/claude/plugin/.mcp.json`. With the plugin installed, you only sign in.
 
 ## Connect
 
@@ -14,7 +16,7 @@ This folder documents the server. Its code is not in this repository.
 **Claude Code.**
 
 ```bash
-claude mcp add --transport http uamo-factory <address>
+claude mcp add --transport http uamo-factory https://mcp.uamo.ai/mcp
 ```
 
 Then run `/mcp`, choose the server and sign in.
@@ -26,7 +28,7 @@ Then run `/mcp`, choose the server and sign in.
   "mcpServers": {
     "uamo-factory": {
       "type": "http",
-      "url": "<address>"
+      "url": "https://mcp.uamo.ai/mcp"
     }
   }
 }

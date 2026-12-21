@@ -9,5 +9,5 @@ First draft.
 - Shared rules for the Factory as the record, unattended runs, untrusted content, the Factory's tools, the evidence record and guardrails, copied into each skill that uses them.
 - `stages.json`, the map from skill to flow step, Factory stage, role and allowed writes.
 - Claude plugin in `providers/claude/plugin` with the skills, 10 commands and 4 eval cases with mock Factory data.
-- Pointer and tool list for the Uamo Factory MCP server in `mcp/`.
+- Address and tool list for the Uamo Factory MCP server in `mcp/`, and the same address in the plugin's `.mcp.json`.
 - MIT license.

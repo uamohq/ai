@@ -9,7 +9,7 @@ The same skills run two ways:
 
 Either way the Factory stays the record. Every skill reads and writes Work Orders, requirements, builds and checks through the Factory's own tools.
 
-> Early draft. The skill names may change, and the MCP server address is still to be added. See "Still open" at the end.
+> Early draft. The skill names may change. See "Still open" at the end.
 
 ## The flow
 
@@ -121,7 +121,6 @@ The flow borrows ideas from [gstack](https://github.com/garrytan/gstack) by Garr
 
 ## Still open
 
-- The Factory MCP server address, for `mcp/README.md` and the plugin.
 - The skill names, which may change.
 - The eval suite. It has not been run.
 
