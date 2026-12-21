@@ -9,7 +9,7 @@
   },
   "repository": "https://github.com/uamohq/ai",
   "license": "MIT",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "uamo",
     "uamo factory",
