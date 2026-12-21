@@ -3,7 +3,7 @@
   "name": "uamo-plugins",
   "description": "Plugins from Uamo. Run the Uamo Factory flow with Claude: scope, requirements, build, review, QA and the queue.",
   "owner": {
-    "name": "Mah Technologies Inc."
+    "name": "Uamo"
   },
   "plugins": [
     {

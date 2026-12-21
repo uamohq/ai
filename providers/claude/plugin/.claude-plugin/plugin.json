@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "description": "Work the Uamo Factory flow from a conversation or with nobody there. Shape ideas into Work Orders, write and review requirements, build with evidence, review and test changes, and keep the queue moving. People approve requirements and merge.",
   "author": {
-    "name": "Mah Technologies Inc."
+    "name": "Uamo"
   },
   "repository": "https://github.com/uamohq/ai",
   "license": "MIT",
