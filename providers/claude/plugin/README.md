@@ -10,7 +10,7 @@ People stay in charge of three things. A person approves requirements, a person 
 
    ```
    /plugin marketplace add uamohq/ai
-   /plugin install uamo@uamo-plugins
+   /plugin install uamo-factory@uamo-plugins
    ```
 
 2. Connect the Uamo Factory server and sign in with your Factory account. The plugin brings the server with it, at `https://mcp.uamo.ai/mcp`. In Claude Code, run `/mcp` and choose it. On claude.ai and in Cowork, connect it on the plugin's Connectors tab. See [mcp/](../../../mcp/README.md).
@@ -39,16 +39,16 @@ People stay in charge of three things. A person approves requirements, a person 
 
 | Command | Does |
 |---|---|
-| `/uamo:scope` | Shape an idea into a Work Order |
-| `/uamo:spec` | Write requirements and ask for approval |
-| `/uamo:review-spec` | Review draft requirements |
-| `/uamo:build` | Build an approved Work Order |
-| `/uamo:check` | Do waiting requirement checks |
-| `/uamo:review` | Review a change for defects |
-| `/uamo:qa` | Test the running product |
-| `/uamo:queue` | Work through what waits |
-| `/uamo:retro` | Weekly retro |
-| `/uamo:plan` | Plan the next phase |
+| `/uamo-factory:scope` | Shape an idea into a Work Order |
+| `/uamo-factory:spec` | Write requirements and ask for approval |
+| `/uamo-factory:review-spec` | Review draft requirements |
+| `/uamo-factory:build` | Build an approved Work Order |
+| `/uamo-factory:check` | Do waiting requirement checks |
+| `/uamo-factory:review` | Review a change for defects |
+| `/uamo-factory:qa` | Test the running product |
+| `/uamo-factory:queue` | Work through what waits |
+| `/uamo-factory:retro` | Weekly retro |
+| `/uamo-factory:plan` | Plan the next phase |
 
 ## How it keeps the work safe
 

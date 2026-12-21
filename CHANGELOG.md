@@ -12,3 +12,4 @@ First draft.
 - Address and tool list for the Uamo Factory MCP server in `mcp/`, and the same address in the plugin's `.mcp.json`.
 - MIT license.
 - Two skills renamed before the first release: `uamo-spec-review` is now `uamo-requirements-review`, and `uamo-verify` is now `uamo-verify-build`.
+- The plugin is named `uamo-factory`. Its commands read `/uamo-factory:build` and so on. The skill names keep the `uamo-` prefix.

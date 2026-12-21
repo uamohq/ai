@@ -50,7 +50,7 @@ The rules behind these are in [`shared/`](shared/README.md).
 
    ```bash
    claude plugin marketplace add uamohq/ai
-   claude plugin install uamo@uamo-plugins
+   claude plugin install uamo-factory@uamo-plugins
    ```
 
    **Other assistants**

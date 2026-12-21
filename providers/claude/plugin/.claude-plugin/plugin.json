@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
-  "name": "uamo",
+  "name": "uamo-factory",
   "displayName": "Uamo Factory",
   "version": "0.1.0",
   "description": "Work the Uamo Factory flow from a conversation or with nobody there. Shape ideas into Work Orders, write and review requirements, build with evidence, review and test changes, and keep the queue moving. People approve requirements and merge.",
