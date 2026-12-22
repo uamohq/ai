@@ -48,7 +48,7 @@ Read first: `references/ground-rules.md`, `references/evidence.md`, `references/
    <requirements not met, checks not run, known gaps. "Nothing" if none>
    ```
 
-5. Open the pull request as a draft where the repository allows drafts, titled "WO-<number>: <what it delivers>". If one already exists from this branch, update its description.
+5. Open the pull request as a draft where the repository allows drafts, titled "WO-<number>: <what it delivers>". If one already exists from this branch, update its description. Where `gh pr create` is refused because GraphQL is blocked, as in some cloud sessions, use the REST call instead: `gh api repos/<owner>/<repo>/pulls`.
 6. Call `report_build` with the branch, the pull request, a "summary" of two or three sentences with the check results, and the "trace". Pass "session_id" when you report usage with `report_usage`.
 7. Read it back: `get_project` shows the pull request linked and a check started or waiting.
 

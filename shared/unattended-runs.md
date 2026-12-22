@@ -12,7 +12,7 @@ Every Uamo skill runs two ways: with a person in the conversation, or alone, sta
 
 1. **No questions in chat.** Nobody is reading. When a person's answer is needed, call `ask_question` on the Work Order once, with the requirement and the choices, then stop work on that Work Order. Check `list_open_questions` first so the same question is never asked twice.
 2. **One item per run.** Take one Work Order, one check, one draft or one review. Finish it or stop. The next item gets a fresh session.
-3. **Start from the Factory, not from memory.** Read the item again (`get_project`, or its material tool). If someone else took it, the pull request moved, a run is in progress or a question is open, stop and say so.
+3. **Start from the Factory, not from memory.** Read the item again (`get_project`, or its material tool). If someone else took it (a live claim that your brief does not name), the pull request moved, a run is in progress or a question is open, stop and say so.
 4. **Only writes the skill lists.** Each skill names the Factory tools it may call that change something. Nothing else is written. The three gates in the ground rules stay with people.
 5. **Nothing that cannot be undone.** No merge, no deploy, no delete, no force push, no change to settings, no message to anyone outside the Factory.
 6. **Check before you write.** If the pull request already exists, update it. If this commit is already reported, do not report it again. If the comment is already there, do not post it twice.

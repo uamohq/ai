@@ -47,6 +47,7 @@ People stay in charge of three things. A person approves requirements, a person 
 | `/uamo-factory:review` | Review a change for defects |
 | `/uamo-factory:qa` | Test the running product |
 | `/uamo-factory:queue` | Work through what waits |
+| `/uamo-factory:routine` | Set up, change, test or pause a scheduled queue run |
 | `/uamo-factory:retro` | Weekly retro |
 | `/uamo-factory:plan` | Plan the next phase |
 
@@ -62,6 +63,10 @@ People stay in charge of three things. A person approves requirements, a person 
 ## Running with nobody there
 
 Every skill has an "Unattended" section. A run that starts with "Run mode: unattended" asks no questions in chat, takes one item, writes only what its skill lists, and ends with a run report. `uamo-run-queue` starts such runs.
+
+`/uamo-factory:routine` puts the queue on a schedule as a cloud scheduled task on your Claude account, for one workspace and a set number of items per run. It shows you the whole setup first and creates it on your yes. Each run clones the workspace's repositories and this public repository, which it reads the skills from.
+
+Before it works on a Work Order, a session leaves a claim as a comment and releases it after, so two sessions do not take the same one. Sessions that do not use these skills leave no claim.
 
 ## Where each skill works
 

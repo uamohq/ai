@@ -54,7 +54,7 @@ When you cannot go on without a person's answer, call `ask_question` on the Work
 | Verify cycles (fix and run the checks again) | 5 | stop, report what still fails |
 | Polls of a run (`get_run`, 50 seconds each) | 10 | say it is still going, stop |
 | Waiting for sub Work Orders | 30 minutes | report what is unfinished |
-| Items per queue run | 10 | end the run |
+| Items per queue run | 10, or fewer when the run says so | end the run |
 
 A cap that is reached ends in a question or a report. It never ends in one more try.
 

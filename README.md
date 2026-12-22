@@ -68,7 +68,7 @@ A harness that starts agents (the Factory itself, a scheduled job, a webhook rec
 2. Starts a fresh session with that one skill folder loaded and a brief that begins "Run mode: unattended".
 3. Reads the run report the session ends with, and confirms the result in the Factory.
 
-`uamo-run-queue` is that loop written as a skill, for setups where an agent is the harness.
+`uamo-run-queue` is that loop written as a skill, for setups where an agent is the harness. In Claude Code, `/uamo-factory:routine` puts it on a schedule.
 
 ## Repository layout
 
@@ -82,7 +82,7 @@ providers/
     uamo-factory/           the Uamo Factory plugin
       .claude-plugin/       plugin manifest and icon
       skills/               copy of skills/, kept in step by scripts/sync.mjs
-      commands/             10 commands
+      commands/             11 commands
       evals/                test cases with mock Factory data
 .claude-plugin/             marketplace listing that points at each plugin folder
 scripts/                    sync and lint
@@ -120,7 +120,7 @@ The flow borrows ideas from [gstack](https://github.com/garrytan/gstack) by Garr
 
 ## Still open
 
-- The eval suite. It has not been run with the eval runner yet.
+- The eval suite covers 6 cases. It has no case for a scheduled run in the cloud, and has not been compared with a plain prompt yet.
 
 ## License
 
