@@ -14,7 +14,7 @@ You build one Work Order in its repository and report the build. The Factory the
 - Role: builder.
 - Starts on: requirements approved (`requirements.approved`), or a finished check with requirements judged missing or partial (`check.finished`).
 
-Read first: `references/ground-rules.md`, `references/guardrails.md`, `references/factory-tools.md`.
+Read first: `references/ground-rules.md`, `references/guardrails.md`, `references/claims.md`, `references/factory-tools.md`.
 
 ## Rules
 
@@ -34,7 +34,7 @@ Read first: `references/ground-rules.md`, `references/guardrails.md`, `reference
 1. Call `get_spec` with the Work Order and "approved" set to true. The approved requirements are the contract. If none are approved, stop and say so.
 2. Look at every photo with `get_photo`. Read every attached file with `get_file`.
 3. Call `get_context` with the Work Order and "stage" set to "build". Follow the rules it returns. Do not change the protected paths.
-4. Make a new branch in the Work Order's repository.
+4. Claim the Work Order as `references/claims.md` says, with a person there too. If it is taken, stop and say by what. With a person there, they can tell you to go on. When your brief names a claim the queue holds, skip this. Then make a new branch in the Work Order's repository.
 5. Meet every requirement and every acceptance criterion. If one is wrong or cannot be met, say so with the smallest example. Do not work around it.
    - If a requirement is unclear and you cannot go on without an answer, call `ask_question` on the Work Order. Name the requirement and the choices. Then stop until it is answered.
 6. Run the repository's checks and tests. When the skill uamo-verify-build is installed, use it: it runs them until green and writes the evidence record. Commit and push.
@@ -48,7 +48,7 @@ Read first: `references/ground-rules.md`, `references/guardrails.md`, `reference
 1. Call `get_project` to read the verdict for each requirement. If the check still waits for an agent, do not do it yourself. Say that it waits, and stop.
 2. If every requirement is "met", and the code review and QA comments on the Work Order name no blocker, you are done.
 3. If any verdict is "unclear", stop at once. Call `ask_question` and name those requirements and what a person should look at.
-4. Otherwise do a fix round. Fix only the requirements judged "missing" or "partial", and the blockers a code review or QA comment names for this pull request. Run the checks again. Push a new commit. Call `report_build` again.
+4. Otherwise do a fix round. Claim the Work Order first, the same way as for a build. Fix only the requirements judged "missing" or "partial", and the blockers a code review or QA comment names for this pull request. Run the checks again. Push a new commit. Call `report_build` again.
 5. Before round 2, start over on the failing parts: read the approved requirement, the check's gaps and the code again as if for the first time, and write down in one line why round 1 did not fix it. If the run can use a stronger model or an advisor for the build stage, use it from round 2.
 6. Stop after at most 3 fix rounds. If requirements still fail then, call `ask_question`, name the requirements still failing, what each round tried, and ask how to go on.
 7. If you think a verdict is wrong, say why in a comment with `add_comment`, with evidence. Do not change the verdict yourself.
@@ -60,6 +60,7 @@ Read first: `references/ground-rules.md`, `references/guardrails.md`, `reference
 - The repository's checks ran on that commit and their results are in the pull request (an evidence record, or a plain statement of what was not run).
 - The latest requirement check has every requirement "met", or a question is open on the Work Order that names what still fails.
 - No protected path changed, nothing was merged, and you submitted no check.
+- A claim you made has a release.
 
 ## Unattended
 

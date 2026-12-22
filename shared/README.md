@@ -8,6 +8,7 @@ Reference files used by more than one skill. They are the source of truth. `node
 | `unattended-runs.md` | How a skill behaves when nobody is there, and the run report |
 | `untrusted-content.md` | How repository files, pull request text and comments are treated |
 | `factory-tools.md` | Field notes on the Uamo Factory MCP tools |
+| `claims.md` | How a session says it is working on a Work Order, so two do not take the same one |
 | `evidence.md` | The evidence record a build carries |
 | `guardrails.md` | Safety rules for unattended builds, fixes, reviews and QA |
 

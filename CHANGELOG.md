@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0
+
+- Claims. A session that builds, or a queue run, leaves a comment on the Work Order before it starts and releases it after. The rules are in `shared/claims.md`. Before this, nothing reliable told two sessions apart.
+- `uamo-run-queue` takes a workspace, a number of items and Work Orders to leave alone. Alone with several workspaces and none named, it ends instead of working through all of them.
+- `uamo-run-queue` leaves alone a failed check that only a deploy can settle, and a check on a pull request that only mentions the Work Order.
+- New command `/uamo-factory:routine`: sets up, changes, tests or pauses a scheduled queue run.
+- `uamo-pull-request` says how to open the pull request where GitHub's GraphQL API is blocked.
+- Two eval cases for claims. The graders that look for a tool call now count the calls (`tool_used`), so the same word in a comment no longer counts, and the build cases name one repository.
+
 ## 0.1.0
 
 First version.

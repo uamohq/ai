@@ -43,7 +43,7 @@ const ROLE_DENY = {
   planner: ["report_build", "submit_check", "submit_drift", "save_spec"],
 };
 const ROLE_ONLY = {
-  controller: ["retry_run", "start_build"],
+  controller: ["add_comment", "retry_run", "start_build"],
   observer: ["add_comment", "ask_question"],
 };
 // snake_case words in backticks that are not tools.

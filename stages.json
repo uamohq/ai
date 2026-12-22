@@ -6,7 +6,8 @@
     "requirementsReviewRounds": 2,
     "verifyCycles": 5,
     "runPolls": 10,
-    "queueItemsPerRun": 10
+    "queueItemsPerRun": 10,
+    "claimHours": 2
   },
   "checkerIsolation": "session",
   "checkerIsolationChoices": {
@@ -100,7 +101,7 @@
       "role": "controller", "factoryStage": null, "origin": "new",
       "startsOn": ["run.finished", "run.failed", "check.waiting", "check.finished", "context_draft.waiting", "drift_review.waiting", "requirements.approved", "pull_request.opened", "pull_request.merged"],
       "startsOnProposed": ["schedule.interval", "question.answered"],
-      "unattendedWrites": ["retry_run", "start_build"]
+      "unattendedWrites": ["add_comment", "retry_run", "start_build"]
     },
     "uamo-split": {
       "role": "planner", "factoryStage": null, "origin": "factory",
